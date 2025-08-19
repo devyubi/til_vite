@@ -1,321 +1,223 @@
-# 환경설정
+# useState 상태
 
-## 1. ESLint 및 Prettier설정
+## 폴더 및 파일 구조
 
-- ESLint : 가장 안정적인 버전 8.x
-- Prettier: 가장 안정적인 버전 3.x
+- /src/components 폴더
+- /src/components/todos 파일 생성
 
-```bash
-npm i -D eslint@^8 \
-  eslint-plugin-react@^7 \
-  eslint-plugin-react-hooks@^4 \
-  eslint-plugin-react-refresh@^0 \
-  prettier@^3 \
-  eslint-config-prettier@^9
-```
+- /src/components/todos/TodoWrite.jsx 파일 생성
 
-- ESLint 9.x 버전에서 활용되는 패키지 삭제
+```jsx
+import { useState } from "react";
 
-```bash
-npm rm @eslint/js globals
-```
-
-## `.eslintrc.json` 생성
-
-- `eslint.config.js` 파일은 반드시 제거
-
-```json
-{
-  "root": true,
-  "env": { "browser": true, "es2022": true },
-  "ignorePatterns": ["dist/", "node_modules/"],
-  "parserOptions": {
-    "ecmaVersion": "latest",
-    "sourceType": "module",
-    "ecmaFeatures": { "jsx": true }
-  },
-  "plugins": ["react", "react-hooks", "react-refresh"],
-  "extends": [
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "plugin:react-hooks/recommended",
-    "prettier"
-  ],
-  "settings": { "react": { "version": "detect" } },
-  //   rules 는 필요한 경우 추가
-  "rules": {
-    "react/react-in-jsx-scope": "off",
-    "react-refresh/only-export-components": [
-      "warn",
-      { "allowConstantExport": true }
-    ]
-  }
-}
-```
-
-## `.prettierrc` 파일 생성
-
-```
-{
-  "singleQuote": false,
-  "semi": true,
-  "useTabs": false,
-  "tabWidth": 2,
-  "trailingComma": "all",
-  "printWidth": 80,
-  "arrowParens": "avoid",
-  "endOfLine": "auto"
-}
-```
-
-- `.prettierignore` (선택)
-
-```
-node_modules
-dist
-.eslintcache
-```
-
-## VS Code 설정
-
-- vscode → 설정 → setting.json 내용 수정
-
-```json
- "eslint.useFlatConfig": false,
-```
-
-- 최종 setting.json
-
-```json
-{
-  "workbench.iconTheme": "material-icon-theme",
-  "workbench.colorTheme": "Night Owl",
-  "files.autoSave": "afterDelay",
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "terminal.integrated.defaultProfile.windows": "Git Bash",
-  "liveServer.settings.donotShowInfoMsg": true,
-  "postcssSorting.config": {
-    "properties-order": [
-      /* Layout */
-      "display",
-      "grid",
-      "grid-column-gap",
-      "grid-row-gap",
-      "grid-auto-flow",
-      "grid-auto-rows",
-      "grid-auto-columns",
-      "justify-items",
-      "align-content",
-      "place-items",
-      "gap",
-      "align-items",
-      "justify-content",
-      "flex-wrap",
-      "flex-basis",
-      "flex-grow",
-      "flex-shrink",
-      "flex",
-      "align-self",
-      "flex-direction",
-
-      /* Box */
-      "margin",
-      "margin-top",
-      "margin-right",
-      "margin-bottom",
-      "margin-left",
-      "padding",
-      "padding-top",
-      "padding-right",
-      "padding-bottom",
-      "padding-left",
-      "border",
-      "border-top",
-      "border-bottom",
-      "border-right",
-      "border-left",
-      "border-style",
-      "border-color",
-      "border-top-width",
-      "border-right-width",
-      "border-bottom-width",
-      "border-left-width",
-      "border-top-style",
-      "border-right-style",
-      "border-bottom-style",
-      "border-left-style",
-      "border-top-color",
-      "border-right-color",
-      "border-bottom-color",
-      "border-left-color",
-      "border-top-left-radius",
-      "border-top-right-radius",
-      "border-bottom-right-radius",
-      "border-bottom-left-radius",
-      "outline",
-      "outline-width",
-      "outline-style",
-      "outline-color",
-      "outline-offset",
-      "box-shadow",
-      "overflow",
-      "overflow-x",
-      "overflow-y",
-      "clip",
-      "position",
-      "top",
-      "right",
-      "bottom",
-      "left",
-      "z-index",
-      "width",
-      "min-width",
-      "max-width",
-      "height",
-      "min-height",
-      "max-height",
-      "float",
-      "clear",
-      "visibility",
-      "vertical-align",
-
-      /* Background */
-      "background",
-      "background-color",
-      "background-image",
-      "background-repeat",
-      "background-attachment",
-      "background-position",
-      "background-clip",
-      "background-origin",
-      "background-size",
-
-      /* Font */
-      "font-family",
-      "font-size",
-      "font-style",
-      "font-weight",
-      "line-height",
-      "color",
-      "text-align",
-      "text-decoration",
-      "text-transform",
-      "letter-spacing",
-      "text-shadow",
-      "white-space",
-      "word-spacing",
-      "word-break",
-      "word-wrap",
-      "text-indent",
-      "direction",
-      "unicode-bidi",
-      "hyphens",
-
-      /* Animation and Transition */
-      "animation",
-      "animation-name",
-      "animation-duration",
-      "animation-timing-function",
-      "animation-delay",
-      "animation-iteration-count",
-      "animation-direction",
-      "animation-fill-mode",
-      "animation-play-state",
-      "transition",
-      "transition-property",
-      "transition-duration",
-      "transition-timing-function",
-      "transition-delay",
-
-      /* Other */
-      "content",
-      "counter-reset",
-      "counter-increment",
-      "quotes",
-      "list-style",
-      "list-style-position",
-      "list-style-type",
-      "caption-side",
-      "empty-cells",
-      "table-layout",
-      "pointer-events",
-      "cursor",
-      "resize",
-      "overflow-wrap",
-      "scroll-snap-type",
-      "scroll-padding",
-      "scroll-padding-top",
-      "scroll-padding-right",
-      "scroll-padding-bottom",
-      "scroll-padding-left",
-      "scroll-behavior",
-      "scroll-snap-align",
-      "scroll-snap-margin",
-      "scroll-snap-stop",
-      "scrollbar-width",
-      "scrollbar-color"
-    ]
-  },
-  "liveSassCompile.settings.formats": [
-    {
-      "format": "expanded",
-      "extensionName": ".css",
-      // "savePath": "/css",
-      "savePathReplacementPairs": null
+const TodoWrite = ({ handleTodoAdd }) => {
+  const [title, setTitle] = useState("");
+  const handleKeyDown = e => {
+    if (e.key === "Enter") {
+      handleSave();
     }
-  ],
-  "editor.formatOnSave": true,
-  "eslint.useFlatConfig": false,
-  "workbench.editor.empty.hint": "hidden"
-}
+  };
+  const handleSave = () => {
+    if (title.trim()) {
+      const newTodo = {
+        id: Date.now().toString(),
+        title: title,
+        completed: false,
+      };
+      handleTodoAdd(newTodo);
+      setTitle("");
+    }
+  };
+
+  return (
+    <div>
+      <input
+        type="text"
+        value={title}
+        onChange={e => setTitle(e.target.value)}
+        onKeyDown={handleKeyDown}
+      />
+      <button onClick={handleSave}>등록</button>
+    </div>
+  );
+};
+
+export default TodoWrite;
 ```
 
-- `.vscode` 폴더생성
-- `settings.json` 파일 생성
+- /src/components/todos/TodoList.jsx 파일 생성
 
-```json
-{
-  "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit"
-  },
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact"
-  ]
-}
+```jsx
+import { useState } from "react";
+import TodoItem from "./TodoItem";
+
+const TodoList = ({
+  todos,
+  editId,
+  setEditId,
+  handleTodoEdit,
+  handleTodoDelete,
+  handleTodoToggle,
+}) => {
+  // 어느 ID 를 편집 중인지 보관하기
+  // const [editId, setEditId] = useState(null);
+  // 현재 편집을 시작했는지
+  const onEdit = id => {
+    setEditId(id);
+  };
+  // 현재 편집을 취소했는지
+  const onCancel = () => {
+    setEditId(null);
+  };
+  // 현재 편집을 완료 (종료) 후 저장 했는지
+  const onSaveEdit = (id, newTitle) => {
+    handleTodoEdit(id, newTitle);
+    setEditId(null);
+  };
+  // 누가 toggle 했는지 처리 (수정 중 토글 버튼 )
+  const onToggle = id => {
+    handleTodoToggle(id);
+    if (editId === id) {
+      setEditId(null);
+    }
+  };
+  // 삭제 했을 때
+  const onDelete = id => {
+    handleTodoDelete(id);
+    if (editId === id) {
+      setEditId(null);
+    }
+  };
+
+  return (
+    <div>
+      <h2>할 일 목록</h2>
+      <div>
+        <ul>
+          {todos.map(item => (
+            <TodoItem
+              key={item.id}
+              todo={item}
+              // 아래는 true 아니면 false 로 전달 (한개라도 클릭 될 시 나머지 false)
+              isEdit={item.id === editId}
+              onEdit={onEdit}
+              onCancel={onCancel}
+              onSaveEdit={onSaveEdit}
+              onDelete={onDelete}
+              onToggle={onToggle}
+            />
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+export default TodoList;
 ```
 
-- .eslintrc.json
+- /src/components/todos/TodoItem.jsx 파일 생성
 
-```json
-{
-  "root": true,
-  "env": { "browser": true, "es2022": true },
-  "ignorePatterns": ["dist/", "node_modules/"],
-  "parserOptions": {
-    "ecmaVersion": "latest",
-    "sourceType": "module",
-    "ecmaFeatures": { "jsx": true }
-  },
-  "plugins": ["react", "react-hooks", "react-refresh"],
-  "extends": [
-    "eslint:recommended",
-    "plugin:react/recommended",
-    "plugin:react-hooks/recommended",
-    "prettier"
-  ],
-  "settings": { "react": { "version": "detect" } },
-  // rules 는 필요한 경우 추가
-  "rules": {
-    "react/react-in-jsx-scope": "off",
-    "react-hooks/exhaustive-deps": "off",
-    "react-refresh/only-export-components": [
-      "warn",
-      { "allowConstantExport": true }
-    ]
-  }
-}
+```jsx
+import { useEffect, useState } from "react";
+
+const TodoItem = ({
+  todo,
+  isEdit,
+  onEdit,
+  onCancel,
+  onSaveEdit,
+  onDelete,
+  onToggle,
+}) => {
+  // 1. 현재 수정 상태. 즉 , Edit 인지 아닌지로 구분
+  const [editTitle, setEditTitle] = useState(todo.title);
+
+  // isEdit 이 true 이면 계속 업데이트
+  // isEdit 이 true 이면 todo.title 을 계속 업데이트
+  useEffect(() => {
+    if (isEdit) {
+      setEditTitle(todo.title);
+    }
+  }, [isEdit, todo.title]);
+
+  // 수정
+  const handleEdit = () => {
+    onEdit(todo.id);
+  };
+  // 저장
+  const handleEditSave = () => {
+    if (editTitle.trim()) {
+      // 실제로 todos 의 목록애 업데이트 진행
+      onSaveEdit(todo.id, editTitle);
+    }
+  };
+
+  // 취소
+  const hadleEditCancle = () => {
+    // 취소 시 원본 데이터로 다시 복구
+    onCancel(todo.title);
+  };
+
+  // 삭제
+  const handleEditDelete = () => {
+    onDelete(todo.id);
+    // console.log(todo.id, "번이 삭제되었습니다");
+  };
+
+  // Enter키
+  const handleEditKeyDown = e => {
+    if (e.key === "Enter") {
+      handleEditSave();
+    }
+  };
+
+  // 할 일 완료 여부를 바꿔주는 용도
+  const handleToggle = () => {
+    onToggle(todo.id);
+    // console.log(todo.id, "번의 completed 가 변경됨");
+  };
+
+  // style css
+  const liStyle = {
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    color: todo.completed ? "gray" : "red",
+  };
+
+  const titleStyle = {
+    textDecoration: todo.completed ? "line-through" : "none",
+  };
+
+  return (
+    <li style={liStyle}>
+      {isEdit ? (
+        <>
+          <input
+            type="text"
+            value={editTitle}
+            onChange={e => setEditTitle(e.target.value)}
+            onKeyDown={handleEditKeyDown}
+          />
+          <button onClick={handleEditSave}>저장</button>
+          <button onClick={hadleEditCancle}>취소</button>
+        </>
+      ) : (
+        <>
+          <input
+            type="checkbox"
+            checked={todo.completed}
+            onChange={handleToggle}
+          />
+          <span style={titleStyle}>{todo.title}</span>
+          <button onClick={handleEdit}>수정</button>
+          <button onClick={handleEditDelete}>삭제</button>
+        </>
+      )}
+    </li>
+  );
+};
+
+export default TodoItem;
 ```
