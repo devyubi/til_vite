@@ -17,6 +17,7 @@
   "settings": { "react": { "version": "detect" } },
   // rules 는 필요한 경우 추가
   "rules": {
+    "no-fallthrough": "off",
     "no-unused-vars": "off",
     "react/prop-types": "off",
     "react/react-in-jsx-scope": "off",

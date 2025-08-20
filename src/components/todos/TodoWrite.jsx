@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useTodos } from "../../Contexts/TodoContext";
 
-const TodoWrite = ({ handleTodoAdd }) => {
+const TodoWrite = ({ onEndEdit }) => {
+  // js 자리
+  const { addTodo } = useTodos();
+
   const [title, setTitle] = useState("");
   const handleKeyDown = e => {
     if (e.key === "Enter") {
@@ -9,16 +13,18 @@ const TodoWrite = ({ handleTodoAdd }) => {
   };
   const handleSave = () => {
     if (title.trim()) {
+      //console.log("새로운 할일 추가");
       const newTodo = {
         id: Date.now().toString(),
         title: title,
         completed: false,
       };
-      handleTodoAdd(newTodo);
+      addTodo(newTodo);
       setTitle("");
+      onEndEdit();
     }
   };
-
+  // jsx 자리
   return (
     <div>
       <input
