@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTodos } from "../../Contexts/TodoContext";
+import { useTodos } from "../../context/todos/useTodos";
 
 const TodoWrite = ({ onEndEdit }) => {
   // js 자리
@@ -26,14 +26,23 @@ const TodoWrite = ({ onEndEdit }) => {
   };
   // jsx 자리
   return (
-    <div>
-      <input
-        type="text"
-        value={title}
-        onChange={e => setTitle(e.target.value)}
-        onKeyDown={handleKeyDown}
-      />
-      <button onClick={handleSave}>등록</button>
+    <div className="flex flex-col items-center gap-2 sm:flex-row">
+      <div className="relative flex-1">
+        <input
+          type="text"
+          value={title}
+          onChange={e => setTitle(e.target.value)}
+          onKeyDown={handleKeyDown}
+          className="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm outline-none transition placeholder:text-neutral-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:border-neutral-700 dark:bg-neutral-900 dark:focus:border-brand-400 dark:focus:ring-brand-900/40"
+          aria-label="할 일 제목 입력"
+        />
+      </div>
+      <button
+        onClick={handleSave}
+        className="rounded-xl bg-brand-600 px-4 py-[9.3px] text-sm font-medium text-white shadow-md transition hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-300 dark:bg-brand-400 dark:hover:bg-brand-500 dark:focus:ring-brand-700 active:scale-[0.98]"
+      >
+        등록
+      </button>
     </div>
   );
 };
