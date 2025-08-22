@@ -1,11 +1,9 @@
-import { useEffect } from "react";
-import { useTodos } from "../../context/todos/useTodos";
+import { useTodos } from "../../contexts/todos/useTodos";
 import TodoItem from "./TodoItem";
 
-const TodoList = ({ onEndEdit, onStartEdit, editId }) => {
+const TodoList = () => {
   // js 자리
   const { todos } = useTodos();
-
   // jsx 자리
   return (
     <div className="mt-4 space-y-4">
@@ -25,9 +23,9 @@ const TodoList = ({ onEndEdit, onStartEdit, editId }) => {
               key={item.id}
               todo={item}
               // 하나만 편집이 가능하도록 구성
-              editId={editId}
-              onStartEdit={onStartEdit}
-              onEndEdit={onEndEdit}
+              // editId={editId}
+              // onStartEdit={onStartEdit}
+              // onEndEdit={onEndEdit}
             />
           ))}
           {todos.length === 0 && (
